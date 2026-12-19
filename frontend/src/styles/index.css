@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white font-sans text-navy antialiased; }
+  section[id] { scroll-margin-top: 96px; }
+  :focus-visible { outline: 3px solid #1677FF; outline-offset: 2px; border-radius: 8px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { animation: none !important; transition-duration: .01ms !important; } }
+}
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200 active:scale-[.98]; }
+  .btn-primary { @apply btn bg-electric text-white shadow-glow hover:bg-blue-600; }
+  .btn-solar { @apply btn bg-solar text-navy hover:bg-yellow-300; }
+  .btn-ghost { @apply btn border border-white/25 bg-white/5 text-white backdrop-blur hover:bg-white/15; }
+  .btn-outline { @apply btn border border-navy/15 bg-white text-navy hover:border-electric hover:text-electric; }
+  .glass { @apply border border-white/15 bg-white/10 backdrop-blur-xl; }
+  .field { @apply w-full rounded-xl border border-navy/15 bg-white px-4 py-3 text-sm outline-none transition focus:border-electric focus:ring-4 focus:ring-electric/15; }
+}
+.hero-grid { background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 44px 44px; mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 75%); }
